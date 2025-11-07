@@ -5,13 +5,12 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Bot, Cpu, Rocket } from 'lucide-react';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
-const reanImageDefault = PlaceHolderImages.find(p => p.id === 'founder-rean');
-const meganImageDefault = PlaceHolderImages.find(p => p.id === 'founder-megan');
+
+// Use the correct, permanent URLs for the founders
+const reanImage = 'https://images.unsplash.com/photo-1715412507413-c7416b47cacb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyNDc5NTI5fDA&ixlib=rb-4.1.0&q=80&w=1080';
+const meganImage = 'https://images.unsplash.com/photo-1552699611-e2c208d5d9cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmZW1hbGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI0MjIwMjl8MA&ixlib=rb-4.1.0&q=80&w=1080';
 
 export default function AboutPage() {
-  const reanImage = reanImageDefault?.imageUrl;
-  const meganImage = meganImageDefault?.imageUrl;
-
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
@@ -56,16 +55,14 @@ export default function AboutPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
-            {reanImage && (
-              <Image
-                src={reanImage}
-                alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
-                data-ai-hint={reanImageDefault?.imageHint}
-                width={150}
-                height={150}
-                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-              />
-            )}
+            <Image
+              src={reanImage}
+              alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
+              data-ai-hint="male portrait"
+              width={150}
+              height={150}
+              className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+            />
           </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Rean Van Aswegen</h3>
@@ -77,16 +74,14 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
-            {meganImage && (
-              <Image
-                src={meganImage}
-                alt="Megan Smith, Co-Founder & CTO of SoraX"
-                data-ai-hint={meganImageDefault?.imageHint}
-                width={150}
-                height={150}
-                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-              />
-            )}
+            <Image
+              src={meganImage}
+              alt="Megan Smith, Co-Founder & CTO of SoraX"
+              data-ai-hint="female portrait"
+              width={150}
+              height={150}
+              className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+            />
           </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Megan Smith</h3>
