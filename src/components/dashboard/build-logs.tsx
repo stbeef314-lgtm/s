@@ -35,12 +35,17 @@ export default function BuildLogs() {
       if (logIndex < allLogs.length) {
         setLogs(prevLogs => {
           const newLogs = [...prevLogs];
-          // If the last log was a loading log, update it to success
-          if (logIndex > 0 && allLogs[logIndex-1].status === 'loading') {
-            newLogs[newLogs.length - 1] = allLogs[logIndex-1];
+          const currentLog = allLogs[logIndex];
+          const previousLog = allLogs[logIndex - 1];
+          
+          if (logIndex > 0 && previousLog.status === 'loading') {
+            // Update the previous loading log to success
+            newLogs[newLogs.length - 1] = previousLog;
           }
+          
           // Add the new log
-          newLogs.push(allLogs[logIndex]);
+          newLogs.push(currentLog);
+
           return newLogs;
         });
         logIndex++;
@@ -76,10 +81,12 @@ export default function BuildLogs() {
   return (
     <div className="font-code text-xs text-muted-foreground space-y-2">
       {logs.map((log, index) => (
-        <div key={index} className="flex items-center gap-2">
-          {getIcon(log.status)}
-          <span className={cn(log.status === 'loading' && 'text-accent')}>{log.message}</span>
-        </div>
+        log && ( // Ensure log is not undefined before rendering
+          <div key={index} className="flex items-center gap-2">
+            {getIcon(log.status)}
+            <span className={cn(log.status === 'loading' && 'text-accent')}>{log.message}</span>
+          </div>
+        )
       ))}
     </div>
   );
