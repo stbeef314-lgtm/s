@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { CheckCircle, Loader, XCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -28,6 +28,14 @@ const allLogs = [
 
 export default function BuildLogs() {
   const [logs, setLogs] = useState<{ message: string; status: string }[]>([]);
+  const logsEndRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const scrollToBottom = () => {
+      logsEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    };
+    scrollToBottom();
+  }, [logs]);
 
   useEffect(() => {
     let logIndex = 0;
@@ -36,14 +44,15 @@ export default function BuildLogs() {
         setLogs(prevLogs => {
           const newLogs = [...prevLogs];
           const currentLog = allLogs[logIndex];
-          const previousLog = allLogs[logIndex - 1];
+          const previousLog = newLogs[newLogs.length - 1];
           
           if (logIndex > 0 && previousLog?.status === 'loading') {
-            // Update the previous loading log to success
-            newLogs[newLogs.length - 1] = previousLog;
+            const completedLog = allLogs[logIndex-1];
+            if(completedLog) {
+              newLogs[newLogs.length - 1] = completedLog;
+            }
           }
           
-          // Add the new log
           newLogs.push(currentLog);
 
           return newLogs;
@@ -51,12 +60,11 @@ export default function BuildLogs() {
         logIndex++;
       } else {
         clearInterval(interval);
-         // Final update for the last loading log
         setLogs(prevLogs => {
             const newLogs = [...prevLogs];
-            const lastLog = newLogs[newLogs.length-1];
-            if (lastLog && lastLog.status === 'loading') {
-                 newLogs[newLogs.length - 1] = allLogs[allLogs.length -1];
+            const lastEntry = allLogs[allLogs.length -1];
+            if (newLogs.length > 0 && newLogs[newLogs.length-1].status === 'loading' && lastEntry) {
+                 newLogs[newLogs.length - 1] = lastEntry;
             }
             return newLogs;
         })
@@ -82,13 +90,14 @@ export default function BuildLogs() {
   return (
     <div className="font-code text-xs text-muted-foreground space-y-2">
       {logs.map((log, index) => (
-        log && ( // Ensure log is not undefined before rendering
+        log && ( 
           <div key={index} className="flex items-center gap-2">
             {getIcon(log.status)}
             <span className={cn(log.status === 'loading' && 'text-accent')}>{log.message}</span>
           </div>
         )
       ))}
+      <div ref={logsEndRef} />
     </div>
   );
 }
