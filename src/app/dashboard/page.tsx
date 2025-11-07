@@ -44,8 +44,11 @@ export default function DashboardPage() {
                 <div className="p-3 border-b border-border/50 flex-shrink-0">
                   <h2 className="font-semibold text-foreground">Live Build Logs</h2>
                 </div>
-                <div className="flex-grow p-4 overflow-y-auto">
-                  <BuildLogs />
+                <div className="relative flex-grow">
+                  <div className="absolute inset-0 p-4 overflow-y-auto">
+                    <BuildLogs />
+                  </div>
+                  <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-secondary to-transparent pointer-events-none" />
                 </div>
               </div>
             </div>
