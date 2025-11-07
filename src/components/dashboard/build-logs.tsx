@@ -28,13 +28,12 @@ const allLogs = [
 
 export default function BuildLogs() {
   const [logs, setLogs] = useState<{ message: string; status: string }[]>([]);
-  const logsEndRef = useRef<HTMLDivElement | null>(null);
+  const logsContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const scrollToBottom = () => {
-      logsEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    };
-    scrollToBottom();
+    if (logsContainerRef.current) {
+      logsContainerRef.current.scrollTop = logsContainerRef.current.scrollHeight;
+    }
   }, [logs]);
 
   useEffect(() => {
@@ -53,7 +52,9 @@ export default function BuildLogs() {
             }
           }
           
-          newLogs.push(currentLog);
+          if(currentLog) {
+            newLogs.push(currentLog);
+          }
 
           return newLogs;
         });
@@ -63,7 +64,8 @@ export default function BuildLogs() {
         setLogs(prevLogs => {
             const newLogs = [...prevLogs];
             const lastEntry = allLogs[allLogs.length -1];
-            if (newLogs.length > 0 && newLogs[newLogs.length-1].status === 'loading' && lastEntry) {
+            const previousLog = newLogs[newLogs.length - 1];
+            if (previousLog?.status === 'loading' && lastEntry) {
                  newLogs[newLogs.length - 1] = lastEntry;
             }
             return newLogs;
@@ -88,7 +90,7 @@ export default function BuildLogs() {
   };
 
   return (
-    <div className="font-code text-xs text-muted-foreground space-y-2">
+    <div ref={logsContainerRef} className="font-code text-xs text-muted-foreground space-y-2 h-full overflow-y-auto">
       {logs.map((log, index) => (
         log && ( 
           <div key={index} className="flex items-center gap-2">
@@ -97,7 +99,6 @@ export default function BuildLogs() {
           </div>
         )
       ))}
-      <div ref={logsEndRef} />
     </div>
   );
 }
