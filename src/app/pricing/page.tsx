@@ -23,7 +23,7 @@ export default function PricingPage() {
             key={plan.name}
             className={cn(
               "flex flex-col transition-all duration-300",
-              plan.popular ? "border-primary/50 ring-2 ring-primary shadow-2xl shadow-primary/20" : "border-border hover:border-primary/50"
+              plan.popular ? "border-primary/50 ring-2 ring-primary shadow-2xl shadow-primary/20" : "border-border/50 hover:border-primary/50"
             )}
           >
             {plan.popular && (

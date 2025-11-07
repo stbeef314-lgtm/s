@@ -1,10 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Zap, LayoutTemplate, Palette, ShieldCheck } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Check, Zap, LayoutTemplate, Palette, ShieldCheck, CheckCircle } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import DynamicText from '@/components/layout/dynamic-text';
+import { pricingPlans } from '@/lib/constants';
+import { cn } from '@/lib/utils';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel"
+
 
 const features = [
   {
@@ -92,13 +102,84 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
+      {/* Pricing Section */}
       <section className="w-full py-16 md:py-24 bg-secondary">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">Find the Perfect Plan</h2>
+            <p className="text-lg text-muted-foreground">Start for free, then upgrade to a plan that fits your needs.</p>
+          </div>
+          
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full max-w-xs sm:max-w-xl md:max-w-3xl lg:max-w-5xl mx-auto"
+          >
+            <CarouselContent>
+              {pricingPlans.map((plan, index) => (
+                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <Card
+                      className={cn(
+                        "flex flex-col h-full transition-all duration-300",
+                        plan.popular ? "border-primary/50 ring-2 ring-primary shadow-2xl shadow-primary/20" : "border-border/50 hover:border-primary/50"
+                      )}
+                    >
+                      {plan.popular && (
+                        <div className="absolute top-0 right-4 -mt-3">
+                          <div className="inline-flex items-center text-sm font-semibold py-1 px-3 bg-accent text-accent-foreground rounded-full">
+                            POPULAR
+                          </div>
+                        </div>
+                      )}
+                      <CardHeader>
+                        <CardTitle className="font-headline text-2xl">{plan.name}</CardTitle>
+                         <CardDescription>
+                          <span className="text-4xl font-bold text-foreground">R{plan.price.toLocaleString('en-ZA')}</span>
+                          <span className="text-muted-foreground">/month</span>
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="flex-grow">
+                        <ul className="space-y-4">
+                          {plan.features.map((feature, i) => (
+                            <li key={i} className="flex items-center">
+                              <Check className="h-5 w-5 text-accent mr-3" />
+                              <span className="text-muted-foreground">{feature}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </CardContent>
+                      <CardFooter>
+                          <Button asChild className={cn("w-full font-bold", !plan.popular && "bg-accent text-accent-foreground hover:opacity-90")}>
+                            <Link href="/dashboard">{plan.cta}</Link>
+                          </Button>
+                      </CardFooter>
+                    </Card>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex" />
+            <CarouselNext className="hidden md:flex" />
+          </Carousel>
+          
+          <div className="text-center mt-12">
+             <Button asChild size="lg" variant="outline" className="font-bold">
+                <Link href="/pricing">View All Plans</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">Ready to Build Your Future?</h2>
           <p className="text-lg text-muted-foreground mb-8">Choose a plan that fits your vision and start building with AI today.</p>
           <Button asChild size="lg" className="font-bold shadow-lg shadow-primary/20">
-            <Link href="/pricing">View Pricing Plans</Link>
+            <Link href="/signup">Sign Up for Free</Link>
           </Button>
         </div>
       </section>
