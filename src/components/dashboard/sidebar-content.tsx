@@ -16,16 +16,53 @@ import {
   ShieldCheck,
   Database,
   ToyBrick,
+  ChevronDown,
 } from 'lucide-react';
 import RegenerateSection from '@/components/dashboard/regenerate-section';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function SidebarContent() {
   return (
     <>
       <SidebarHeader>
-        {/* Placeholder for project selector or user info */}
+        <DropdownMenu>
+          <DropdownMenuTrigger className="w-full">
+            <SidebarMenuButton
+              className="w-full justify-between"
+              size="lg"
+              tooltip={{
+                children: 'Select Project',
+                side: 'right',
+                align: 'start',
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <Avatar className="size-6">
+                  <AvatarFallback className="bg-primary/20 text-primary text-xs">AP</AvatarFallback>
+                </Avatar>
+                <span>Awesome Project</span>
+              </div>
+              <ChevronDown className="size-4" />
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-[var(--sidebar-width)] -translate-x-2">
+            <DropdownMenuLabel>My Projects</DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Awesome Project</DropdownMenuItem>
+            <DropdownMenuItem>Another One</DropdownMenuItem>
+            <DropdownMenuItem>And Another...</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </SidebarHeader>
-      <SidebarGroup>
+      <SidebarGroup className="flex-grow">
         <SidebarGroupLabel>Controls</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
@@ -54,7 +91,7 @@ export default function SidebarContent() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroup>
-      <SidebarSeparator />
+      
       <SidebarGroup>
         <SidebarGroupLabel>AI Tools</SidebarGroupLabel>
         <SidebarMenu>
@@ -63,6 +100,42 @@ export default function SidebarContent() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarGroup>
+
+      <SidebarSeparator />
+
+      <SidebarHeader>
+        <DropdownMenu>
+          <DropdownMenuTrigger className="w-full">
+            <SidebarMenuButton
+              className="w-full justify-start"
+              size="lg"
+              tooltip={{
+                children: 'User Profile',
+                side: 'right',
+                align: 'start',
+              }}
+            >
+              <div className="flex items-center gap-2">
+                <Avatar className="size-8">
+                  <AvatarImage src="https://picsum.photos/seed/user/100/100" alt="User" />
+                  <AvatarFallback>U</AvatarFallback>
+                </Avatar>
+                <div className='flex flex-col items-start'>
+                  <span className='font-medium'>Sora X</span>
+                  <span className='text-xs text-muted-foreground'>sora.x@example.com</span>
+                </div>
+              </div>
+            </SidebarMenuButton>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-[var(--sidebar-width)] -translate-x-2">
+            <DropdownMenuItem>Profile</DropdownMenuItem>
+            <DropdownMenuItem>Billing</DropdownMenuItem>
+            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem>Log out</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarHeader>
     </>
   );
 }
