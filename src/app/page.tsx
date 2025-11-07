@@ -45,7 +45,7 @@ export default function Home() {
             priority
           />
         )}
-        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
+        <div className="absolute inset-0 bg-background/60 backdrop-blur-md" />
         <div className="relative z-10 p-4 max-w-4xl mx-auto animate-fade-in-down">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold tracking-tighter mb-4">
             Build Your App at the Speed of Thought
@@ -73,7 +73,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="bg-secondary border-border/50 text-center hover:border-primary transition-colors duration-300 transform hover:-translate-y-1">
+              <Card key={index} className="bg-secondary border-border/50 text-center hover:border-primary transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-primary/20">
                 <CardHeader>
                   <div className="mx-auto bg-background p-4 rounded-full w-fit mb-4 border border-border">
                     {feature.icon}
