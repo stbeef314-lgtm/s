@@ -58,7 +58,7 @@ export default function AboutPage() {
               <Image
                 src={reanImg.imageUrl}
                 alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
-                data-ai-hint="male portrait"
+                data-ai-hint={reanImg.imageHint}
                 width={150}
                 height={150}
                 className="rounded-full object-cover shadow-lg border-4 border-primary/50"
@@ -79,7 +79,7 @@ export default function AboutPage() {
               <Image
                 src={meganImg.imageUrl}
                 alt="Megan Smith, Co-Founder & CTO of SoraX"
-                data-ai-hint="female portrait"
+                data-ai-hint={meganImg.imageHint}
                 width={150}
                 height={150}
                 className="rounded-full object-cover shadow-lg border-4 border-primary/50"
