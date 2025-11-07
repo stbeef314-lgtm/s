@@ -2,14 +2,68 @@
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket } from 'lucide-react';
+import { Bot, Cpu, Rocket, Pencil } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ChangeEvent, useRef, useState } from 'react';
+import { useToast } from '@/hooks/use-toast';
+
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
-const reanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
-const meganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
 
+type FounderImage = {
+  id: 'founder-rean' | 'founder-megan';
+  src: string;
+  file?: File;
+};
 
 export default function AboutPage() {
+  const initialReanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
+  const initialMeganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
+
+  const [reanImg, setReanImg] = useState<FounderImage | undefined>(
+    initialReanImage ? { id: 'founder-rean', src: initialReanImage.imageUrl } : undefined
+  );
+  const [meganImg, setMeganImg] = useState<FounderImage | undefined>(
+    initialMeganImage ? { id: 'founder-megan', src: initialMeganImage.imageUrl } : undefined
+  );
+
+  const reanFileRef = useRef<HTMLInputElement>(null);
+  const meganFileRef = useRef<HTMLInputElement>(null);
+  const { toast } = useToast();
+
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>, setter: React.Dispatch<React.SetStateAction<FounderImage | undefined>>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setter(prev => prev ? { ...prev, src: event.target?.result as string, file: file } : undefined);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSaveChanges = async () => {
+    toast({
+      title: 'Saving changes...',
+      description: 'Please wait while we update the founder images.',
+    });
+    // In a real app, you would send the new images to a backend service to be
+    // uploaded and then update the placeholder JSON.
+    // Here, we simulate a successful save.
+    setTimeout(() => {
+       if(reanImg?.file) {
+         console.log("Updated Rean's image:", reanImg.file.name);
+       }
+       if(meganImg?.file) {
+         console.log("Updated Megan's image:", meganImg.file.name);
+       }
+       toast({
+        title: 'Images Saved!',
+        description: 'The founder images have been updated successfully.',
+      });
+    }, 1500)
+  };
+
 
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
@@ -53,12 +107,12 @@ export default function AboutPage() {
         </p>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-12 max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
-            {reanImage && (
+            {reanImg && (
               <Image
-                src={reanImage.imageUrl}
+                src={reanImg.src}
                 alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
                 data-ai-hint="male portrait"
                 width={150}
@@ -66,6 +120,11 @@ export default function AboutPage() {
                 className="rounded-full object-cover shadow-lg border-4 border-primary/50"
               />
             )}
+             <input type="file" ref={reanFileRef} onChange={(e) => handleImageChange(e, setReanImg)} accept="image/*" className="hidden" />
+             <Button variant="outline" size="icon" className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity" onClick={() => reanFileRef.current?.click()}>
+                <Pencil className="h-4 w-4"/>
+                <span className="sr-only">Change Picture</span>
+             </Button>
           </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Rean Van Aswegen</h3>
@@ -77,9 +136,9 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
-            {meganImage && (
+            {meganImg && (
               <Image
-                src={meganImage.imageUrl}
+                src={meganImg.src}
                 alt="Megan Smith, Co-Founder & CTO of SoraX"
                 data-ai-hint="female portrait"
                 width={150}
@@ -87,6 +146,11 @@ export default function AboutPage() {
                 className="rounded-full object-cover shadow-lg border-4 border-primary/50"
               />
             )}
+            <input type="file" ref={meganFileRef} onChange={(e) => handleImageChange(e, setMeganImg)} accept="image/*" className="hidden" />
+             <Button variant="outline" size="icon" className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity" onClick={() => meganFileRef.current?.click()}>
+                <Pencil className="h-4 w-4"/>
+                <span className="sr-only">Change Picture</span>
+             </Button>
           </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Megan Smith</h3>
@@ -96,6 +160,9 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+      </div>
+       <div className="text-center mb-24">
+        <Button onClick={handleSaveChanges}>Save Founder Images</Button>
       </div>
 
        <div className="text-center mb-16">
