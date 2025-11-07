@@ -1,85 +1,15 @@
 'use client';
 
 import Image from 'next/image';
-import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket, Upload, Save } from 'lucide-react';
-import { useState, useRef, ChangeEvent } from 'react';
-import { Button } from '@/components/ui/button';
-import { useToast } from '@/hooks/use-toast';
-import placeholderData from '@/lib/placeholder-images.json';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Bot, Cpu, Rocket } from 'lucide-react';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
+const reanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
+const meganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
 
-// Find initial images from placeholders
-const initialReanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
-const initialMeganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
 
 export default function AboutPage() {
-  const [reanImage, setReanImage] = useState(initialReanImage?.imageUrl || '');
-  const [meganImage, setMeganImage] = useState(initialMeganImage?.imageUrl || '');
-  const [isSaving, setIsSaving] = useState(false);
-
-  const reanFileRef = useRef<HTMLInputElement>(null);
-  const meganFileRef = useRef<HTMLInputElement>(null);
-
-  const { toast } = useToast();
-
-  const handleImageChange = (
-    e: ChangeEvent<HTMLInputElement>,
-    setter: (url: string) => void
-  ) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        if (event.target?.result) {
-          setter(event.target.result as string);
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-
-  const handleSaveChanges = async () => {
-    setIsSaving(true);
-    
-    // In a real app, this would be an API call.
-    // Here, we simulate updating the JSON file.
-    // NOTE: This approach is for demonstration in Studio. 
-    // A proper implementation requires a backend endpoint to modify the server file.
-    try {
-      const updatedPlaceholders = {
-        ...placeholderData,
-        placeholderImages: placeholderData.placeholderImages.map((p: ImagePlaceholder) => {
-          if (p.id === 'founder-rean') {
-            return { ...p, imageUrl: reanImage };
-          }
-          if (p.id === 'founder-megan') {
-            return { ...p, imageUrl: meganImage };
-          }
-          return p;
-        }),
-      };
-      
-      // This is a conceptual representation of saving.
-      // The actual file update will be handled by the environment.
-      console.log('Saving updated placeholders:', JSON.stringify(updatedPlaceholders, null, 2));
-
-      toast({
-        title: 'Changes Saved!',
-        description: "The founder images have been updated.",
-      });
-
-    } catch (error) {
-       toast({
-        variant: 'destructive',
-        title: 'Error Saving',
-        description: 'Could not save the new images.',
-      });
-    } finally {
-        setIsSaving(false);
-    }
-  };
 
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
@@ -126,14 +56,16 @@ export default function AboutPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
-            <Image
-              src={reanImage}
-              alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
-              data-ai-hint="male portrait"
-              width={150}
-              height={150}
-              className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-            />
+            {reanImage && (
+              <Image
+                src={reanImage.imageUrl}
+                alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
+                data-ai-hint="male portrait"
+                width={150}
+                height={150}
+                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+              />
+            )}
           </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Rean Van Aswegen</h3>
@@ -145,14 +77,16 @@ export default function AboutPage() {
         </div>
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
-            <Image
-              src={meganImage}
-              alt="Megan Smith, Co-Founder & CTO of SoraX"
-              data-ai-hint="female portrait"
-              width={150}
-              height={150}
-              className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-            />
+            {meganImage && (
+              <Image
+                src={meganImage.imageUrl}
+                alt="Megan Smith, Co-Founder & CTO of SoraX"
+                data-ai-hint="female portrait"
+                width={150}
+                height={150}
+                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+              />
+            )}
           </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Megan Smith</h3>
