@@ -116,18 +116,11 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="text-center mb-4">
+      <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-headline font-bold">Meet the Founders</h2>
         <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
           The visionary leaders behind South Africa's AI revolution in app development.
         </p>
-      </div>
-
-       <div className="text-center mb-12">
-        <Button onClick={handleSaveChanges} disabled={isSaving}>
-            <Save className="mr-2" />
-            {isSaving ? 'Saving...' : 'Save Founder Images'}
-        </Button>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
@@ -140,21 +133,6 @@ export default function AboutPage() {
               width={150}
               height={150}
               className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-            />
-            <Button
-              variant="outline"
-              size="icon"
-              className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity"
-              onClick={() => reanFileRef.current?.click()}
-            >
-              <Upload className="h-4 w-4" />
-            </Button>
-            <input
-              type="file"
-              ref={reanFileRef}
-              className="hidden"
-              accept="image/*"
-              onChange={(e) => handleImageChange(e, setReanImage)}
             />
           </div>
           <div>
@@ -174,21 +152,6 @@ export default function AboutPage() {
               width={150}
               height={150}
               className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-            />
-            <Button
-              variant="outline"
-              size="icon"
-              className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity"
-              onClick={() => meganFileRef.current?.click()}
-            >
-              <Upload className="h-4 w-4" />
-            </Button>
-            <input
-              type="file"
-              ref={meganFileRef}
-              className="hidden"
-              accept="image/*"
-              onChange={(e) => handleImageChange(e, setMeganImage)}
             />
           </div>
           <div>
@@ -232,5 +195,3 @@ export default function AboutPage() {
     </div>
   );
 }
-
-    
