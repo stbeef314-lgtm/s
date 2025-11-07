@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Abstract futuristic background with purple and blue neon lights.",
+      "imageUrl": "https://images.unsplash.com/photo-1752079683283-fcf7b06ef0bc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhYnN0cmFjdCUyMGZ1dHVyaXN0aWN8ZW58MHx8fHwxNzYyNDk4ODM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract futuristic"
+    },
+    {
+      "id": "feature-1",
+      "description": "A developer coding on a futuristic interface.",
+      "imageUrl": "https://images.unsplash.com/photo-1603575448878-868a20723f5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxkZXZlbG9wZXIlMjBjb2Rpbmd8ZW58MHx8fHwxNzYyNDIwNjU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "developer coding"
+    },
+    {
+      "id": "feature-2",
+      "description": "A seamless payment process illustrated with icons.",
+      "imageUrl": "https://images.unsplash.com/photo-1667566455648-262db767912b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwYXltZW50JTIwcHJvY2Vzc3xlbnwwfHx8fDE3NjI0OTg4MzV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "payment process"
+    },
+    {
+      "id": "feature-3",
+      "description": "A dashboard showing app analytics and logs.",
+      "imageUrl": "https://images.unsplash.com/photo-1686061594225-3e92c0cd51b0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxkYXNoYm9hcmQlMjBhbmFseXRpY3N8ZW58MHx8fHwxNzYyNDExMjQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dashboard analytics"
+    }
+  ]
 }
