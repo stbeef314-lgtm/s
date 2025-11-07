@@ -1,5 +1,44 @@
 {
   "entities": {
+    "Founder": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Founder",
+      "type": "object",
+      "description": "Represents a founder of the company.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the founder."
+        },
+        "name": {
+          "type": "string",
+          "description": "The founder's full name."
+        },
+        "title": {
+          "type": "string",
+          "description": "The founder's title (e.g., Co-Founder & CEO)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the founder's profile picture.",
+          "format": "uri"
+        },
+        "imageHint": {
+          "type": "string",
+          "description": "A hint for AI image generation."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short bio for the founder."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "title",
+        "imageUrl"
+      ]
+    },
     "Payment": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Payment",
@@ -212,6 +251,22 @@
   "firestore": {
     "structure": [
       {
+        "path": "/founders/{founderId}",
+        "definition": {
+          "entityName": "Founder",
+          "schema": {
+            "$ref": "#/backend/entities/Founder"
+          },
+          "description": "Stores information about the company founders.",
+          "params": [
+            {
+              "name": "founderId",
+              "description": "The unique identifier for the founder."
+            }
+          ]
+        }
+      },
+      {
         "path": "/users/{userId}",
         "definition": {
           "entityName": "User",
@@ -296,6 +351,7 @@
         }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to support the SoraX AI Builder application, focusing on user-generated pictures alongside user, project, and payment data. To ensure security and scalability, we adhere to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), QAPs (Rules are not Filters), and Invariants.\n\n**Authorization Independence (CRITICAL):** We avoid hierarchical authorization dependencies by denormalizing authorization-related data. For instance, the `pictures` subcollection includes both `userId` and `projectId` to enforce access control without needing to `get()` parent documents. This ensures atomic operations for transactions and batches.\n\n**Clarity of Intent (Debuggability):** The structure makes authorization intent explicit through clear naming conventions and the segregation of data based on access requirements.\n\n**DBAC (No Custom Claims):** Authorization relies solely on `request.auth.uid` by associating resources directly with user IDs stored within the database.\n\n**QAPs (Rules are not Filters):** The structure supports secure `list` operations by ensuring that each collection contains documents with similar security requirements. Path-based ownership (e.g., `/users/{userId}/pictures/{pictureId}`) allows efficient and secure listing of user-specific pictures.\n\n**Invariants:** The structure supports data integrity by explicitly defining ownership (e.g., `userId` in `pictures`) and timestamps (`uploadDate` in `pictures`).\n\n**Explanation of Data Structure Choices:**\n\n*   **/users/{userId}**: Stores user profiles. The `userId` is used to scope user-specific data, such as pictures and payments. This enforces path-based ownership for private user data.\n*   **/users/{userId}/pictures/{pictureId}**: Stores pictures uploaded by the user. Each picture includes `userId` and `projectId` for authorization, ensuring only the owner of the project can access the picture. This denormalization avoids `get()` calls in security rules and supports atomic operations.\n*   **/projects/{projectId}**: Stores project metadata. The `projectId` is referenced in the `users` and `pictures` collections to link users and pictures to specific projects.\n*   **/payments/{paymentId}**: Stores payment transaction data. Includes `userId` to track which user made the payment.\n*   **/admin_dashboard/{dashboardId}**: Stores data for the admin dashboard. Access to this collection is restricted to admin roles, which would be checked via role existence in the `/roles_admin/{uid}` collection (not explicitly defined in the path structure but implied).\n\nThis structure provides a clear and secure way to manage user data, projects, payments, and pictures, while also facilitating robust and easily debuggable security rules."
+    "reasoning": "The Firestore data structure is designed to support the SoraX AI Builder application, focusing on user-generated pictures alongside user, project, and payment data. To ensure security and scalability, we adhere to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), QAPs (Rules are not Filters), and Invariants.\n\n**Authorization Independence (CRITICAL):** We avoid hierarchical authorization dependencies by denormalizing authorization-related data. For instance, the `pictures` subcollection includes both `userId` and `projectId` to enforce access control without needing to `get()` parent documents. This ensures atomic operations for transactions and batches.\n\n**Clarity of Intent (Debuggability):** The structure makes authorization intent explicit through clear naming conventions and the segregation of data based on access requirements.\n\n**DBAC (No Custom Claims):** Authorization relies solely on `request.auth.uid` by associating resources directly with user IDs stored within the database.\n\n**QAPs (Rules are not Filters):** The structure supports secure `list` operations by ensuring that each collection contains documents with similar security requirements. Path-based ownership (e.g., `/users/{userId}/pictures/{pictureId}`) allows efficient and secure listing of user-specific pictures.\n\n**Invariants:** The structure supports data integrity by explicitly defining ownership (e.g., `userId` in `pictures`) and timestamps (`uploadDate` in `pictures`).\n\n**Explanation of Data Structure Choices:**\n\n*   **/founders/{founderId}**: Stores information about company founders. This data is public-facing and will be used on the 'About Us' page.\n*   **/users/{userId}**: Stores user profiles. The `userId` is used to scope user-specific data, such as pictures and payments. This enforces path-based ownership for private user data.\n*   **/users/{userId}/pictures/{pictureId}**: Stores pictures uploaded by the user. Each picture includes `userId` and `projectId` for authorization, ensuring only the owner of the project can access the picture. This denormalization avoids `get()` calls in security rules and supports atomic operations.\n*   **/projects/{projectId}**: Stores project metadata. The `projectId` is referenced in the `users` and `pictures` collections to link users and pictures to specific projects.\n*   **/payments/{paymentId}**: Stores payment transaction data. Includes `userId` to track which user made the payment.\n*   **/admin_dashboard/{dashboardId}**: Stores data for the admin dashboard. Access to this collection is restricted to admin roles, which would be checked via role existence in the `/roles_admin/{uid}` collection (not explicitly defined in the path structure but implied).\n\nThis structure provides a clear and secure way to manage user data, projects, payments, and pictures, while also facilitating robust and easily debuggable security rules."
   }
 }
+    

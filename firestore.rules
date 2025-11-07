@@ -3,6 +3,7 @@
  * @description This ruleset enforces a strict user-ownership model for most data, with specific attention to securing pictures uploaded by users.
  *
  * Data Structure:
+ * - /founders/{founderId}: Stores founder profiles. Publicly readable, writable only by admins (future).
  * - /users/{userId}: Stores user profiles. Only the user themselves can read or write their profile.
  * - /users/{userId}/pictures/{pictureId}: Stores pictures uploaded by the user. Ownership is enforced via the userId path segment and a projectId field on the picture.
  * - /projects/{projectId}: Stores project metadata. Anyone can read project metadata, but only the project owner can modify it.
@@ -10,6 +11,7 @@
  * - /admin_dashboard/{dashboardId}: Stores admin dashboard data. Access is restricted to admin users only.
  *
  * Key Security Decisions:
+ * - Founder data is public.
  * - Users can only access their own data under /users/{userId} and its subcollections.
  * - Picture access is controlled by both userId and projectId.
  * - Project metadata is publicly readable, but only the owner can modify it.
@@ -22,6 +24,18 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    /**
+     * @description Secure founder profiles. Publicly readable, with writes restricted.
+     * @path /founders/{founderId}
+     * @allow get, list - Anyone can read founder profiles for the 'About Us' page.
+     * @deny create, update, delete - For now, all writes are disallowed. Future implementation will restrict this to admin users.
+     * @principle Enforces public read access for general info, with secured writes.
+     */
+    match /founders/{founderId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add admin role validation
+    }
 
     /**
      * @description Secure user profiles. Only the user themselves can read or write their profile.
@@ -127,3 +141,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

@@ -2,13 +2,74 @@
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket } from 'lucide-react';
+import { Bot, Cpu, Rocket, Pencil } from 'lucide-react';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, orderBy, query } from 'firebase/firestore';
+import type { WithId } from '@/firebase';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
-const reanImg = PlaceHolderImages.find(p => p.id === 'founder-rean');
-const meganImg = PlaceHolderImages.find(p => p.id === 'founder-megan');
+
+type Founder = {
+  name: string;
+  title: string;
+  imageUrl: string;
+  imageHint: string;
+  description: string;
+};
+
+function FounderCard({ founder }: { founder: WithId<Founder> }) {
+  return (
+    <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
+      <div className="flex-shrink-0 relative group">
+        <Image
+          src={founder.imageUrl}
+          alt={`Portrait of ${founder.name}`}
+          data-ai-hint={founder.imageHint}
+          width={150}
+          height={150}
+          className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+        />
+      </div>
+      <div>
+        <h3 className="text-2xl font-headline font-semibold">{founder.name}</h3>
+        <p className="text-primary font-medium mb-2">{founder.title}</p>
+        <p className="text-muted-foreground">{founder.description}</p>
+      </div>
+    </div>
+  );
+}
+
+function FounderCardSkeleton() {
+  return (
+    <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
+      <div className="flex-shrink-0 relative">
+        <Skeleton className="h-[150px] w-[150px] rounded-full" />
+      </div>
+      <div className="w-full">
+        <Skeleton className="h-8 w-48 mb-2" />
+        <Skeleton className="h-5 w-32 mb-3" />
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-3/4 mt-2" />
+      </div>
+    </div>
+  );
+}
 
 export default function AboutPage() {
+  const firestore = useFirestore();
+
+  const foundersQuery = useMemoFirebase(
+    () => {
+        if (!firestore) return null;
+        return query(collection(firestore, 'founders'), orderBy('name'));
+    },
+    [firestore]
+  );
+
+  const { data: founders, isLoading } = useCollection<Founder>(foundersQuery);
+
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
@@ -52,48 +113,15 @@ export default function AboutPage() {
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
-          <div className="flex-shrink-0 relative">
-            {reanImg && (
-              <Image
-                src={reanImg.imageUrl}
-                alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
-                data-ai-hint={reanImg.imageHint}
-                width={150}
-                height={150}
-                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-              />
-            )}
-          </div>
-          <div>
-            <h3 className="text-2xl font-headline font-semibold">Rean Van Aswegen</h3>
-            <p className="text-primary font-medium mb-2">Co-Founder & CEO</p>
-            <p className="text-muted-foreground">
-              A visionary entrepreneur with a passion for disruptive technology, Rean leads the charge in making complex AI accessible to all creators.
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
-          <div className="flex-shrink-0 relative">
-            {meganImg && (
-              <Image
-                src={meganImg.imageUrl}
-                alt="Megan Smith, Co-Founder & CTO of SoraX"
-                data-ai-hint={meganImg.imageHint}
-                width={150}
-                height={150}
-                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-              />
-            )}
-          </div>
-          <div>
-            <h3 className="text-2xl font-headline font-semibold">Megan Smith</h3>
-            <p className="text-primary font-medium mb-2">Co-Founder & CTO</p>
-            <p className="text-muted-foreground">
-              The architectural mastermind behind our AI, Megan's expertise in machine learning and full-stack development powers the SoraX platform.
-            </p>
-          </div>
-        </div>
+        {isLoading && (
+          <>
+            <FounderCardSkeleton />
+            <FounderCardSkeleton />
+          </>
+        )}
+        {founders?.map(founder => (
+          <FounderCard key={founder.id} founder={founder} />
+        ))}
       </div>
 
        <div className="text-center mb-16">
@@ -127,3 +155,4 @@ export default function AboutPage() {
     </div>
   );
 }
+    
