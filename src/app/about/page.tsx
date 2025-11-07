@@ -4,6 +4,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Bot, Cpu, Rocket } from 'lucide-react';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
+const reanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
+const meganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
 
 export default function AboutPage() {
   return (
@@ -41,6 +43,57 @@ export default function AboutPage() {
         </div>
       </div>
 
+      <div className="text-center mb-16">
+        <h2 className="text-3xl md:text-4xl font-headline font-bold">Meet the Founders</h2>
+        <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
+          The visionary leaders behind South Africa's AI revolution in app development.
+        </p>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
+        <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
+          {reanImage && (
+            <div className="flex-shrink-0">
+              <Image
+                src={reanImage.imageUrl}
+                alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
+                data-ai-hint={reanImage.imageHint}
+                width={150}
+                height={150}
+                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+              />
+            </div>
+          )}
+          <div>
+            <h3 className="text-2xl font-headline font-semibold">Rean Van Aswegen</h3>
+            <p className="text-primary font-medium mb-2">Co-Founder & CEO</p>
+            <p className="text-muted-foreground">
+              A visionary entrepreneur with a passion for disruptive technology, Rean leads the charge in making complex AI accessible to all creators.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
+          {meganImage && (
+            <div className="flex-shrink-0">
+              <Image
+                src={meganImage.imageUrl}
+                alt="Megan Smith, Co-Founder & CTO of SoraX"
+                data-ai-hint={meganImage.imageHint}
+                width={150}
+                height={150}
+                className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+              />
+            </div>
+          )}
+          <div>
+            <h3 className="text-2xl font-headline font-semibold">Megan Smith</h3>
+            <p className="text-primary font-medium mb-2">Co-Founder & CTO</p>
+            <p className="text-muted-foreground">
+              The architectural mastermind behind our AI, Megan's expertise in machine learning and full-stack development powers the SoraX platform.
+            </p>
+          </div>
+        </div>
+      </div>
+
        <div className="text-center mb-16">
         <h2 className="text-3xl md:text-4xl font-headline font-bold">What Drives Us</h2>
         <p className="text-lg text-muted-foreground mt-2">Our core values guide everything we build.</p>
@@ -58,7 +111,7 @@ export default function AboutPage() {
             <div className="mx-auto bg-background p-4 rounded-full w-fit mb-4 border border-border">
                 <Cpu className="w-8 h-8 text-primary" />
             </div>
-            <h3 className="text-xl font-headline font-semibold mb-2"> proudly South African</h3>
+            <h3 className="text-xl font-headline font-semibold mb-2">Proudly South African</h3>
             <p className="text-muted-foreground">As a home-brewed company, we are dedicated to solving local challenges and showcasing the incredible tech talent within South Africa.</p>
         </div>
         <div className="bg-secondary p-8 rounded-lg border border-border/50">
