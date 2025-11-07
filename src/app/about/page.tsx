@@ -30,7 +30,7 @@ function FounderCard({ founder }: { founder: WithId<Founder> }) {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      console.log('Selected file:', file.name);
+      console.log('Selected file for', founder.name, ':', file.name);
       // TODO: Implement file upload to Firebase Storage and update Firestore
     }
   };
