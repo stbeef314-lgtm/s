@@ -2,11 +2,10 @@
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket, Pencil } from 'lucide-react';
+import { Bot, Cpu, Rocket } from 'lucide-react';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, orderBy, query } from 'firebase/firestore';
 import type { WithId } from '@/firebase';
-import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
@@ -155,4 +154,3 @@ export default function AboutPage() {
     </div>
   );
 }
-    
