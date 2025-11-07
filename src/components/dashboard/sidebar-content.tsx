@@ -29,6 +29,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import ThemeSwitcher from './theme-switcher';
 
 export default function SidebarContent() {
   return (
@@ -73,10 +74,7 @@ export default function SidebarContent() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Theme">
-              <Palette />
-              <span>Modify Colors/Themes</span>
-            </SidebarMenuButton>
+            <ThemeSwitcher />
           </SidebarMenuItem>
           <SidebarMenuItem>
             <SidebarMenuButton tooltip="Auth">
