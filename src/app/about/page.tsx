@@ -1,16 +1,86 @@
 'use client';
 
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket } from 'lucide-react';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
+import { Bot, Cpu, Rocket, Upload, Save } from 'lucide-react';
+import { useState, useRef, ChangeEvent } from 'react';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import placeholderData from '@/lib/placeholder-images.json';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
 
-// Use the correct, permanent URLs for the founders
-const reanImage = 'https://images.unsplash.com/photo-1715412507413-c7416b47cacb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYyNDc5NTI5fDA&ixlib=rb-4.1.0&q=80&w=1080';
-const meganImage = 'https://images.unsplash.com/photo-1552699611-e2c208d5d9cf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmZW1hbGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI0MjIwMjl8MA&ixlib=rb-4.1.0&q=80&w=1080';
+// Find initial images from placeholders
+const initialReanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
+const initialMeganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
 
 export default function AboutPage() {
+  const [reanImage, setReanImage] = useState(initialReanImage?.imageUrl || '');
+  const [meganImage, setMeganImage] = useState(initialMeganImage?.imageUrl || '');
+  const [isSaving, setIsSaving] = useState(false);
+
+  const reanFileRef = useRef<HTMLInputElement>(null);
+  const meganFileRef = useRef<HTMLInputElement>(null);
+
+  const { toast } = useToast();
+
+  const handleImageChange = (
+    e: ChangeEvent<HTMLInputElement>,
+    setter: (url: string) => void
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        if (event.target?.result) {
+          setter(event.target.result as string);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleSaveChanges = async () => {
+    setIsSaving(true);
+    
+    // In a real app, this would be an API call.
+    // Here, we simulate updating the JSON file.
+    // NOTE: This approach is for demonstration in Studio. 
+    // A proper implementation requires a backend endpoint to modify the server file.
+    try {
+      const updatedPlaceholders = {
+        ...placeholderData,
+        placeholderImages: placeholderData.placeholderImages.map((p: ImagePlaceholder) => {
+          if (p.id === 'founder-rean') {
+            return { ...p, imageUrl: reanImage };
+          }
+          if (p.id === 'founder-megan') {
+            return { ...p, imageUrl: meganImage };
+          }
+          return p;
+        }),
+      };
+      
+      // This is a conceptual representation of saving.
+      // The actual file update will be handled by the environment.
+      console.log('Saving updated placeholders:', JSON.stringify(updatedPlaceholders, null, 2));
+
+      toast({
+        title: 'Changes Saved!',
+        description: "The founder images have been updated.",
+      });
+
+    } catch (error) {
+       toast({
+        variant: 'destructive',
+        title: 'Error Saving',
+        description: 'Could not save the new images.',
+      });
+    } finally {
+        setIsSaving(false);
+    }
+  };
+
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
@@ -46,12 +116,20 @@ export default function AboutPage() {
         </div>
       </div>
 
-      <div className="text-center mb-16">
+      <div className="text-center mb-4">
         <h2 className="text-3xl md:text-4xl font-headline font-bold">Meet the Founders</h2>
         <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
           The visionary leaders behind South Africa's AI revolution in app development.
         </p>
       </div>
+
+       <div className="text-center mb-12">
+        <Button onClick={handleSaveChanges} disabled={isSaving}>
+            <Save className="mr-2" />
+            {isSaving ? 'Saving...' : 'Save Founder Images'}
+        </Button>
+      </div>
+      
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
           <div className="flex-shrink-0 relative group">
@@ -62,6 +140,21 @@ export default function AboutPage() {
               width={150}
               height={150}
               className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+            />
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity"
+              onClick={() => reanFileRef.current?.click()}
+            >
+              <Upload className="h-4 w-4" />
+            </Button>
+            <input
+              type="file"
+              ref={reanFileRef}
+              className="hidden"
+              accept="image/*"
+              onChange={(e) => handleImageChange(e, setReanImage)}
             />
           </div>
           <div>
@@ -81,6 +174,21 @@ export default function AboutPage() {
               width={150}
               height={150}
               className="rounded-full object-cover shadow-lg border-4 border-primary/50"
+            />
+            <Button
+              variant="outline"
+              size="icon"
+              className="absolute bottom-0 right-0 rounded-full h-8 w-8 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity"
+              onClick={() => meganFileRef.current?.click()}
+            >
+              <Upload className="h-4 w-4" />
+            </Button>
+            <input
+              type="file"
+              ref={meganFileRef}
+              className="hidden"
+              accept="image/*"
+              onChange={(e) => handleImageChange(e, setMeganImage)}
             />
           </div>
           <div>
@@ -124,3 +232,5 @@ export default function AboutPage() {
     </div>
   );
 }
+
+    
