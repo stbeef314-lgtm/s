@@ -2,11 +2,13 @@
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket } from 'lucide-react';
+import { Bot, Cpu, Rocket, Pencil, Upload } from 'lucide-react';
 import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, orderBy, query } from 'firebase/firestore';
 import type { WithId } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/ui/button';
+import { useRef } from 'react';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
 
@@ -19,6 +21,20 @@ type Founder = {
 };
 
 function FounderCard({ founder }: { founder: WithId<Founder> }) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleEditClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      console.log('Selected file:', file.name);
+      // TODO: Implement file upload to Firebase Storage and update Firestore
+    }
+  };
+
   return (
     <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
       <div className="flex-shrink-0 relative group">
@@ -30,6 +46,21 @@ function FounderCard({ founder }: { founder: WithId<Founder> }) {
           height={150}
           className="rounded-full object-cover shadow-lg border-4 border-primary/50"
         />
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          className="hidden"
+          accept="image/*"
+        />
+        <Button
+          variant="outline"
+          size="icon"
+          className="absolute bottom-0 right-0 rounded-full h-10 w-10 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity"
+          onClick={handleEditClick}
+        >
+          <Pencil className="h-5 w-5" />
+        </Button>
       </div>
       <div>
         <h3 className="text-2xl font-headline font-semibold">{founder.name}</h3>
@@ -111,7 +142,7 @@ export default function AboutPage() {
         </p>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16 max-w-4xl mx-auto">
         {isLoading && (
           <>
             <FounderCardSkeleton />
