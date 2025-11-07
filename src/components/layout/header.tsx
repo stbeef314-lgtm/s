@@ -40,7 +40,7 @@ export default function Header() {
           <Button variant="ghost" asChild>
             <Link href="/login">Log In</Link>
           </Button>
-          <Button className="bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
+          <Button asChild>
             <Link href="/signup">Sign Up</Link>
           </Button>
         </div>

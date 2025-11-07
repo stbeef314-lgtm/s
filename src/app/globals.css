@@ -16,6 +16,8 @@ body {
     --popover-foreground: 0 0% 98%;
     --primary: 330 80% 60%;
     --primary-foreground: 330 80% 10%;
+    --primary-gradient-start: 330 85% 65%;
+    --primary-gradient-end: 310 90% 55%;
     --secondary: 240 4% 10%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 4% 12%;
@@ -52,6 +54,8 @@ body {
     --popover-foreground: 0 0% 98%;
     --primary: 330 80% 60%;
     --primary-foreground: 330 80% 10%;
+    --primary-gradient-start: 330 85% 65%;
+    --primary-gradient-end: 310 90% 55%;
     --secondary: 240 4% 10%;
     --secondary-foreground: 0 0% 98%;
     --muted: 240 4% 12%;

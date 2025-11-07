@@ -54,7 +54,7 @@ export default function Home() {
             SoraX is the ultimate AI-native platform that turns your ideas into full-stack applications, fully automated and white-labeled.
           </p>
           <div className="flex gap-4 justify-center">
-            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-lg shadow-primary/20">
+            <Button asChild size="lg" className="font-bold shadow-lg shadow-primary/20">
               <Link href="/pricing">Get Started</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="bg-transparent border-accent text-accent hover:bg-accent hover:text-accent-foreground font-bold shadow-lg shadow-accent/20">
@@ -94,7 +94,7 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-headline font-bold mb-4">Ready to Build Your Future?</h2>
           <p className="text-lg text-muted-foreground mb-8">Choose a plan that fits your vision and start building with AI today.</p>
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-lg shadow-primary/20">
+          <Button asChild size="lg" className="font-bold shadow-lg shadow-primary/20">
             <Link href="/pricing">View Pricing Plans</Link>
           </Button>
         </div>

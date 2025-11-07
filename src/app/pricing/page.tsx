@@ -22,8 +22,8 @@ export default function PricingPage() {
           <Card
             key={plan.name}
             className={cn(
-              "flex flex-col",
-              plan.popular ? "border-primary ring-2 ring-primary shadow-lg" : "border-border"
+              "flex flex-col transition-all duration-300",
+              plan.popular ? "border-primary/50 ring-2 ring-primary shadow-2xl shadow-primary/20" : "border-border hover:border-primary/50"
             )}
           >
             {plan.popular && (
@@ -51,7 +51,7 @@ export default function PricingPage() {
               </ul>
             </CardContent>
             <CardFooter>
-              <Button asChild className={cn("w-full", plan.popular ? "bg-primary hover:bg-primary/90" : "bg-accent text-accent-foreground hover:bg-accent/90")}>
+              <Button asChild className={cn("w-full font-bold", !plan.popular && "bg-accent text-accent-foreground hover:opacity-90")}>
                 {/* In a real app, this would redirect to PayPal. Here we simulate success. */}
                 <Link href="/dashboard">{plan.cta}</Link>
               </Button>
