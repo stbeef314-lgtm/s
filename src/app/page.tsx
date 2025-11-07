@@ -67,23 +67,25 @@ export default function Home() {
       {/* Features Section */}
       <section id="features" className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+          <div className="text-center mb-12 animate-fade-in-up">
             <h2 className="text-3xl md:text-4xl font-headline font-bold">An Entirely New Way to Build</h2>
             <p className="text-lg text-muted-foreground mt-2">The full development lifecycle, automated.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <Card key={index} className="bg-secondary border-border/50 text-center hover:border-primary transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-primary/20">
-                <CardHeader>
-                  <div className="mx-auto bg-background p-4 rounded-full w-fit mb-4 border border-border">
-                    {feature.icon}
-                  </div>
-                  <CardTitle className="font-headline text-xl">{feature.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{feature.description}</p>
-                </CardContent>
-              </Card>
+              <div key={index} className="animate-fade-in-up" style={{ animationDelay: `${index * 150}ms`, animationFillMode: 'backwards' }}>
+                <Card className="bg-secondary border-border/50 text-center h-full hover:border-primary transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-primary/20">
+                  <CardHeader>
+                    <div className="mx-auto bg-background p-4 rounded-full w-fit mb-4 border border-border">
+                      {feature.icon}
+                    </div>
+                    <CardTitle className="font-headline text-xl">{feature.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">{feature.description}</p>
+                  </CardContent>
+                </Card>
+              </div>
             ))}
           </div>
         </div>
