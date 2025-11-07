@@ -2,104 +2,11 @@
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket, Pencil } from 'lucide-react';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, orderBy, query } from 'firebase/firestore';
-import type { WithId } from '@/firebase';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Button } from '@/components/ui/button';
-import { useRef } from 'react';
+import { Bot, Cpu, Rocket } from 'lucide-react';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
 
-type Founder = {
-  name: string;
-  title: string;
-  imageUrl: string;
-  imageHint: string;
-  description: string;
-};
-
-function FounderCard({ founder }: { founder: WithId<Founder> }) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const handleEditClick = () => {
-    fileInputRef.current?.click();
-  };
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      console.log('Selected file for', founder.name, ':', file.name);
-      // TODO: Implement file upload to Firebase Storage and update Firestore
-    }
-  };
-
-  return (
-    <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
-      <div className="flex-shrink-0 relative group">
-        <Image
-          src={founder.imageUrl}
-          alt={`Portrait of ${founder.name}`}
-          data-ai-hint={founder.imageHint}
-          width={150}
-          height={150}
-          className="rounded-full object-cover shadow-lg border-4 border-primary/50"
-        />
-        <input
-          type="file"
-          ref={fileInputRef}
-          onChange={handleFileChange}
-          className="hidden"
-          accept="image/*"
-        />
-        <Button
-          variant="outline"
-          size="icon"
-          className="absolute bottom-0 right-0 rounded-full h-10 w-10 bg-background/80 hover:bg-background group-hover:opacity-100 opacity-0 transition-opacity"
-          onClick={handleEditClick}
-        >
-          <Pencil className="h-5 w-5" />
-        </Button>
-      </div>
-      <div>
-        <h3 className="text-2xl font-headline font-semibold">{founder.name}</h3>
-        <p className="text-primary font-medium mb-2">{founder.title}</p>
-        <p className="text-muted-foreground">{founder.description}</p>
-      </div>
-    </div>
-  );
-}
-
-function FounderCardSkeleton() {
-  return (
-    <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
-      <div className="flex-shrink-0 relative">
-        <Skeleton className="h-[150px] w-[150px] rounded-full" />
-      </div>
-      <div className="w-full">
-        <Skeleton className="h-8 w-48 mb-2" />
-        <Skeleton className="h-5 w-32 mb-3" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-3/4 mt-2" />
-      </div>
-    </div>
-  );
-}
-
 export default function AboutPage() {
-  const firestore = useFirestore();
-
-  const foundersQuery = useMemoFirebase(
-    () => {
-        if (!firestore) return null;
-        return query(collection(firestore, 'founders'), orderBy('name'));
-    },
-    [firestore]
-  );
-
-  const { data: founders, isLoading } = useCollection<Founder>(foundersQuery);
-
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
@@ -133,25 +40,6 @@ export default function AboutPage() {
               />
             )}
         </div>
-      </div>
-
-      <div className="text-center mb-16">
-        <h2 className="text-3xl md:text-4xl font-headline font-bold">Meet the Founders</h2>
-        <p className="text-lg text-muted-foreground mt-2 max-w-2xl mx-auto">
-          The visionary leaders behind South Africa's AI revolution in app development.
-        </p>
-      </div>
-      
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16 max-w-4xl mx-auto">
-        {isLoading && (
-          <>
-            <FounderCardSkeleton />
-            <FounderCardSkeleton />
-          </>
-        )}
-        {founders?.map(founder => (
-          <FounderCard key={founder.id} founder={founder} />
-        ))}
       </div>
 
        <div className="text-center mb-16">
