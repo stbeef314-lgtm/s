@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -34,7 +35,7 @@ export default function SidebarContent() {
     <>
       <SidebarHeader>
         <DropdownMenu>
-          <DropdownMenuTrigger className="w-full">
+          <DropdownMenuTrigger asChild className="w-full">
             <SidebarMenuButton
               className="w-full justify-between"
               size="lg"
@@ -105,7 +106,7 @@ export default function SidebarContent() {
 
       <SidebarHeader>
         <DropdownMenu>
-          <DropdownMenuTrigger className="w-full">
+          <DropdownMenuTrigger asChild className="w-full">
             <SidebarMenuButton
               className="w-full justify-start"
               size="lg"
