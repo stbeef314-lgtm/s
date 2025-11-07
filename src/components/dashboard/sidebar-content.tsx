@@ -19,6 +19,7 @@ import {
   ToyBrick,
   ChevronDown,
   Phone,
+  Info
 } from 'lucide-react';
 import RegenerateSection from '@/components/dashboard/regenerate-section';
 import {
@@ -70,6 +71,14 @@ export default function SidebarContent() {
         <SidebarGroupLabel>Controls</SidebarGroupLabel>
         <SidebarMenu>
           <SidebarMenuItem>
+             <SidebarMenuButton tooltip="Dashboard" asChild>
+                <Link href="/dashboard">
+                    <LayoutDashboard />
+                    <span>Dashboard</span>
+                </Link>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
             <SidebarMenuButton tooltip="Pages">
               <FilePlus />
               <span>Add/Remove Pages</span>
@@ -88,6 +97,14 @@ export default function SidebarContent() {
             <SidebarMenuButton tooltip="Database">
               <Database />
               <span>Connect API/Database</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton tooltip="About Page" asChild>
+                <Link href="/about">
+                    <Info />
+                    <span>About Page</span>
+                </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
            <SidebarMenuItem>
