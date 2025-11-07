@@ -4,25 +4,26 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle, Zap, LayoutTemplate, Palette, ShieldCheck } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import DynamicText from '@/components/layout/dynamic-text';
 
 const features = [
   {
-    icon: <Zap className="w-8 h-8 text-accent" />,
+    icon: <Zap className="w-8 h-8 text-primary" />,
     title: 'Instant Setup',
     description: 'Go from idea to live application in minutes with our automated AI-powered workflow.',
   },
   {
-    icon: <LayoutTemplate className="w-8 h-8 text-accent" />,
+    icon: <LayoutTemplate className="w-8 h-8 text-primary" />,
     title: 'Live Build Room',
     description: 'Watch your app come to life with real-time logs and a live preview dashboard.',
   },
   {
-    icon: <Palette className="w-8 h-8 text-accent" />,
+    icon: <Palette className="w-8 h-8 text-primary" />,
     title: 'Full Customization',
     description: 'Easily modify themes, add pages, and regenerate sections with intuitive controls.',
   },
   {
-    icon: <ShieldCheck className="w-8 h-8 text-accent" />,
+    icon: <ShieldCheck className="w-8 h-8 text-primary" />,
     title: 'Secure & Scalable',
     description: 'Built on a robust infrastructure with secure authentication and seamless publishing.',
   },
@@ -45,10 +46,10 @@ export default function Home() {
             priority
           />
         )}
-        <div className="absolute inset-0 bg-background/60 backdrop-blur-md" />
+        <div className="absolute inset-0 bg-background/70 backdrop-blur-sm" />
         <div className="relative z-10 p-4 max-w-4xl mx-auto animate-fade-in-down">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold tracking-tighter mb-4">
-            Build Your App at the Speed of Thought
+            Build Your <DynamicText />
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 mb-8 max-w-2xl mx-auto">
             SoraX is the ultimate AI-native platform that turns your ideas into full-stack applications, fully automated and white-labeled.
@@ -57,7 +58,7 @@ export default function Home() {
             <Button asChild size="lg" className="font-bold shadow-lg shadow-primary/20">
               <Link href="/pricing">Get Started</Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="bg-transparent border-accent text-accent hover:bg-accent hover:text-accent-foreground font-bold shadow-lg shadow-accent/20">
+            <Button asChild size="lg" variant="outline" className="bg-transparent border-primary/50 text-primary hover:bg-primary hover:text-primary-foreground font-bold shadow-lg shadow-primary/20">
               <Link href="/dashboard">Visit Build Room</Link>
             </Button>
           </div>

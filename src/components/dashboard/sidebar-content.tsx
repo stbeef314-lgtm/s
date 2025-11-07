@@ -18,6 +18,7 @@ import {
   Database,
   ToyBrick,
   ChevronDown,
+  Phone,
 } from 'lucide-react';
 import RegenerateSection from '@/components/dashboard/regenerate-section';
 import {
@@ -30,6 +31,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import ThemeSwitcher from './theme-switcher';
+import Link from 'next/link';
 
 export default function SidebarContent() {
   return (
@@ -86,6 +88,14 @@ export default function SidebarContent() {
             <SidebarMenuButton tooltip="Database">
               <Database />
               <span>Connect API/Database</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+           <SidebarMenuItem>
+            <SidebarMenuButton tooltip="Contact Page" asChild>
+                <Link href="/contact">
+                    <Phone />
+                    <span>Contact Page</span>
+                </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
