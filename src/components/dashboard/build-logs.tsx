@@ -38,7 +38,7 @@ export default function BuildLogs() {
           const currentLog = allLogs[logIndex];
           const previousLog = allLogs[logIndex - 1];
           
-          if (logIndex > 0 && previousLog.status === 'loading') {
+          if (logIndex > 0 && previousLog?.status === 'loading') {
             // Update the previous loading log to success
             newLogs[newLogs.length - 1] = previousLog;
           }
@@ -54,7 +54,8 @@ export default function BuildLogs() {
          // Final update for the last loading log
         setLogs(prevLogs => {
             const newLogs = [...prevLogs];
-            if (newLogs.length > 0 && newLogs[newLogs.length-1].status === 'loading') {
+            const lastLog = newLogs[newLogs.length-1];
+            if (lastLog && lastLog.status === 'loading') {
                  newLogs[newLogs.length - 1] = allLogs[allLogs.length -1];
             }
             return newLogs;
