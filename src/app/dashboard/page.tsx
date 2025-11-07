@@ -40,7 +40,7 @@ export default function DashboardPage() {
                   <AppPreview />
                 </div>
               </div>
-              <div className="flex flex-col h-full bg-secondary rounded-lg border border-border/50">
+              <div className="flex flex-col h-full bg-secondary rounded-lg border border-border/50 overflow-hidden">
                 <div className="p-3 border-b border-border/50">
                   <h2 className="font-semibold text-foreground">Live Build Logs</h2>
                 </div>
