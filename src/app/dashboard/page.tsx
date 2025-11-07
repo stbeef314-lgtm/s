@@ -1,11 +1,33 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { Download, Rocket, Settings } from 'lucide-react';
+import { Download, Rocket, Settings, Loader2 } from 'lucide-react';
 import SidebarContent from '@/components/dashboard/sidebar-content';
 import BuildLogs from '@/components/dashboard/build-logs';
 import AppPreview from '@/components/dashboard/app-preview';
+import { useUser } from '@/firebase';
 
 export default function DashboardPage() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  if (isUserLoading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-4rem-1px)]">
+        <Loader2 className="h-16 w-16 animate-spin text-primary" />
+      </div>
+    );
+  }
+
   return (
     <SidebarProvider>
       <div className="flex min-h-[calc(100vh-4rem-1px)]">

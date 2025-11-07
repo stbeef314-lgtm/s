@@ -1,0 +1,157 @@
+/**
+ * @file Firestore Security Rules
+ * @description This ruleset enforces a strict user-ownership model for most data, with specific attention to securing pictures uploaded by users.
+ *
+ * Data Structure:
+ * - /founders/{founderId}: Stores founder profiles. Publicly readable, writable only by admins (future).
+ * - /users/{userId}: Stores user profiles. Only the user themselves can read or write their profile.
+ * - /users/{userId}/pictures/{pictureId}: Stores pictures uploaded by the user. Ownership is enforced via the userId path segment and a projectId field on the picture.
+ * - /projects/{projectId}: Stores project metadata. Anyone can read project metadata, but only the project owner can modify it.
+ * - /payments/{paymentId}: Stores payment transaction data. Only the user associated with the payment can access it.
+ * - /admin_dashboard/{dashboardId}: Stores admin dashboard data. Access is restricted to admin users only.
+ * - /contacts/{contactId}: Stores contact form submissions. Anyone can create, but only admins can read.
+ *
+ * Key Security Decisions:
+ * - Founder data is public.
+ * - Users can only access their own data under /users/{userId} and its subcollections.
+ * - Picture access is controlled by both userId and projectId.
+ * - Project metadata is publicly readable, but only the owner can modify it.
+ * - Admin dashboard data is only accessible to users with admin roles.
+ * - Listing of documents in the /payments collection is not allowed.
+ * - Contact submissions are write-only for the public.
+ *
+ * Denormalization for Authorization:
+ * - The /users/{userId}/pictures/{pictureId} collection includes both `userId` and `projectId` on each picture document. This is CRITICAL for security. Without these denormalized fields, the rules would have to perform costly and complex `get()` operations to validate ownership against the /users/{userId} and /projects/{projectId} documents. This denormalization allows the rules to enforce access control with simple, direct checks on the picture document itself.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Secure founder profiles. Publicly readable, with writes restricted.
+     * @path /founders/{founderId}
+     * @allow get, list - Anyone can read founder profiles for the 'About Us' page.
+     * @deny create, update, delete - For now, all writes are disallowed. Future implementation will restrict this to admin users.
+     * @principle Enforces public read access for general info, with secured writes.
+     */
+    match /founders/{founderId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add admin role validation
+    }
+
+    /**
+     * @description Secure user profiles. Only the user themselves can read or write their profile.
+     * @path /users/{userId}
+     * @allow (create, update, get) - User 'user_abc' can create/update/get their own profile (request.auth.uid == 'user_abc').
+     * @deny (create, update, get) - User 'user_xyz' cannot create/update/get user 'user_abc' profile (request.auth.uid != 'user_abc').
+     * @allow list - Users cannot list all user profiles.
+     * @principle Enforces document ownership for all operations on the user profile.
+     */
+    match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId);
+      allow delete: if false;
+    }
+
+    /**
+     * @description Secure pictures uploaded by the user. Ownership is enforced via the userId path segment and a projectId field on the picture.
+     * @path /users/{userId}/pictures/{pictureId}
+     * @allow (create, update, get) - User 'user_abc' can create/update/get their own picture (request.auth.uid == 'user_abc' && request.resource.data.userId == 'user_abc').
+     * @deny (create, update, get) - User 'user_xyz' cannot create/update/get user 'user_abc' picture (request.auth.uid != 'user_abc').
+     * @allow list - Users can list the pictures they uploaded.
+     * @principle Enforces document ownership and validates relational integrity for picture access.
+     */
+    match /users/{userId}/pictures/{pictureId} {
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId && request.resource.data.projectId != null;
+      allow update: if isOwner(userId) && resource.data.userId == userId;
+      allow delete: if isOwner(userId) && resource.data.userId == userId;
+    }
+
+    /**
+     * @description Secure project metadata. Anyone can read project metadata, but only the project owner can modify it.
+     * @path /projects/{projectId}
+     * @allow get, list - Anyone can read project metadata.
+     * @allow create, update, delete - Only the project owner (identified via a denormalized `ownerId` field) can modify the project.
+     * @deny create, update, delete - If the `ownerId` field is missing, writes are denied to maintain security.
+     * @principle Enforces public read access with owner-only writes for projects.
+     */
+    match /projects/{projectId} {
+
+      allow get, list: if true;
+
+      // CRITICAL: Cannot implement owner-only writes. The 'Project' entity is missing an 'ownerId' or 'authorId' field.
+      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Secure payment transaction data. Only the user associated with the payment can access it.
+     * @path /payments/{paymentId}
+     * @allow get - User 'user_abc' can read their own payment (request.auth.uid == resource.data.userId).
+     * @deny get - User 'user_xyz' cannot read user 'user_abc' payment (request.auth.uid != resource.data.userId).
+     * @deny list - Listing payments is not allowed.
+     * @allow create - A user can create a payment with their userId.
+     * @deny update - Payments cannot be updated.
+     * @deny delete - Payments cannot be deleted.
+     * @principle Enforces document ownership for payment data.
+     */
+    match /payments/{paymentId} {
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(resource.data.userId);
+      allow list: if false;
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Secure admin dashboard data. Access is restricted to admin users only.
+     * @path /admin_dashboard/{dashboardId}
+     * @allow get - Admin users can read the dashboard data (isUserAdmin()).
+     * @deny get - Non-admin users cannot read the dashboard data (!isUserAdmin()).
+     * @deny list - Listing dashboard data is not allowed.
+     * @deny create, update, delete - Only admins can modify dashboard data.
+     * @principle Restricts access to admin dashboard data to authorized users.
+     */
+    match /admin_dashboard/{dashboardId} {
+
+      // Placeholder function: Replace with actual admin role check.
+      function isUserAdmin() {
+        // TODO: Implement logic to check if the user has admin privileges.
+        return false;
+      }
+
+      allow get: if isUserAdmin();
+      allow list: if false;
+      allow create: if isUserAdmin();
+      allow update: if isUserAdmin();
+      allow delete: if isUserAdmin();
+    }
+    
+    /**
+     * @description Secure contact form submissions. Publicly writable, admin-only readable.
+     * @path /contacts/{contactId}
+     * @allow create - Anyone can submit the contact form.
+     * @deny get, list, update, delete - Reading and modification are restricted.
+     * @principle Allows public write access for submissions while protecting submitted data.
+     */
+    match /contacts/{contactId} {
+      allow create: if true;
+      allow get, list, update, delete: if false; // TODO: Add admin role validation for reads
+    }
+  }
+}

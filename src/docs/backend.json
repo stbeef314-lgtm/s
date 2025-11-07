@@ -1,0 +1,398 @@
+{
+  "entities": {
+    "Founder": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Founder",
+      "type": "object",
+      "description": "Represents a founder of the company.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the founder."
+        },
+        "name": {
+          "type": "string",
+          "description": "The founder's full name."
+        },
+        "title": {
+          "type": "string",
+          "description": "The founder's title (e.g., Co-Founder & CEO)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the founder's profile picture.",
+          "format": "uri"
+        },
+        "imageHint": {
+          "type": "string",
+          "description": "A hint for AI image generation."
+        },
+        "description": {
+          "type": "string",
+          "description": "A short bio for the founder."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "title",
+        "imageUrl"
+      ]
+    },
+    "Payment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Payment",
+      "type": "object",
+      "description": "Represents a payment transaction made by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the payment transaction."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Payment)"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user making the payment.",
+          "format": "email"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount paid in ZAR."
+        },
+        "planName": {
+          "type": "string",
+          "description": "Name of the subscription plan purchased."
+        },
+        "paymentDate": {
+          "type": "string",
+          "description": "Date and time when the payment was made.",
+          "format": "date-time"
+        },
+        "paypalTransactionId": {
+          "type": "string",
+          "description": "The transaction ID provided by PayPal."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "email",
+        "amount",
+        "planName",
+        "paymentDate",
+        "paypalTransactionId"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the SoraX AI Builder platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "plan": {
+          "type": "string",
+          "description": "The user's current subscription plan."
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: User 1:1 Project)"
+        },
+        "buildHistory": {
+          "type": "array",
+          "description": "History of builds/app generations performed by the user.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "plan",
+        "projectId"
+      ]
+    },
+    "Project": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Project",
+      "type": "object",
+      "description": "Represents a project workspace or build room for a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the project."
+        },
+        "projectName": {
+          "type": "string",
+          "description": "Name of the project."
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "Date and time when the project was created.",
+          "format": "date-time"
+        },
+        "lastAccessed": {
+          "type": "string",
+          "description": "Date and time when the project was last accessed.",
+          "format": "date-time"
+        },
+        "buildLogs": {
+          "type": "array",
+          "description": "Logs of the build process for the project.",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "projectName",
+        "creationDate"
+      ]
+    },
+    "AdminDashboard": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AdminDashboard",
+      "type": "object",
+      "description": "Data for the Admin Dashboard",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Admin Dashboard."
+        },
+        "profit": {
+          "type": "number",
+          "description": "Total profit earned."
+        },
+        "activeUsers": {
+          "type": "number",
+          "description": "Number of active users."
+        },
+        "planUsage": {
+          "type": "array",
+          "description": "Usage statistics for each plan.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "date": {
+          "type": "string",
+          "description": "Date for these statistics",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "profit",
+        "activeUsers",
+        "planUsage"
+      ]
+    },
+    "Picture": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Picture",
+      "type": "object",
+      "description": "Represents a picture uploaded by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the picture."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Picture)"
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Reference to Project. (Relationship: Project 1:N Picture)"
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date and time when the picture was uploaded.",
+          "format": "date-time"
+        },
+        "url": {
+          "type": "string",
+          "description": "URL of the uploaded picture.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the picture."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "projectId",
+        "uploadDate",
+        "url"
+      ]
+    },
+    "ContactSubmission": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactSubmission",
+      "type": "object",
+      "description": "Represents a submission from the contact form.",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "submittedAt"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "google.com"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/founders/{founderId}",
+        "definition": {
+          "entityName": "Founder",
+          "schema": {
+            "$ref": "#/backend/entities/Founder"
+          },
+          "description": "Stores information about the company founders.",
+          "params": [
+            {
+              "name": "founderId",
+              "description": "The unique identifier for the founder."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  The `userId` is the document ID.  This collection is used to store user information and scope user-specific data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/pictures/{pictureId}",
+        "definition": {
+          "entityName": "Picture",
+          "schema": {
+            "$ref": "#/backend/entities/Picture"
+          },
+          "description": "Stores pictures uploaded by the user. Includes denormalized `userId` and `projectId` for authorization independence. This allows security rules to validate ownership without needing to read parent documents.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "pictureId",
+              "description": "The unique identifier for the picture."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/projects/{projectId}",
+        "definition": {
+          "entityName": "Project",
+          "schema": {
+            "$ref": "#/backend/entities/Project"
+          },
+          "description": "Stores project metadata.  The `projectId` is the document ID. Referenced in the `users` and `pictures` collections.",
+          "params": [
+            {
+              "name": "projectId",
+              "description": "The unique identifier for the project."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/payments/{paymentId}",
+        "definition": {
+          "entityName": "Payment",
+          "schema": {
+            "$ref": "#/backend/entities/Payment"
+          },
+          "description": "Stores payment transaction data. Includes `userId` to track which user made the payment.",
+          "params": [
+            {
+              "name": "paymentId",
+              "description": "The unique identifier for the payment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/admin_dashboard/{dashboardId}",
+        "definition": {
+          "entityName": "AdminDashboard",
+          "schema": {
+            "$ref": "#/backend/entities/AdminDashboard"
+          },
+          "description": "Stores data for the admin dashboard. Access restricted to admin roles.",
+          "params": [
+            {
+              "name": "dashboardId",
+              "description": "The unique identifier for the admin dashboard data."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contacts/{contactId}",
+        "definition": {
+          "entityName": "ContactSubmission",
+          "schema": {
+            "$ref": "#/backend/entities/ContactSubmission"
+          },
+          "description": "Stores submissions from the public contact form.",
+          "params": [
+            {
+              "name": "contactId",
+              "description": "The unique identifier for the contact submission."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the SoraX AI Builder application, focusing on user-generated pictures alongside user, project, and payment data. To ensure security and scalability, we adhere to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), QAPs (Rules are not Filters), and Invariants.\n\n**Authorization Independence (CRITICAL):** We avoid hierarchical authorization dependencies by denormalizing authorization-related data. For instance, the `pictures` subcollection includes both `userId` and `projectId` to enforce access control without needing to `get()` parent documents. This ensures atomic operations for transactions and batches.\n\n**Clarity of Intent (Debuggability):** The structure makes authorization intent explicit through clear naming conventions and the segregation of data based on access requirements.\n\n**DBAC (No Custom Claims):** Authorization relies solely on `request.auth.uid` by associating resources directly with user IDs stored within the database.\n\n**QAPs (Rules are not Filters):** The structure supports secure `list` operations by ensuring that each collection contains documents with similar security requirements. Path-based ownership (e.g., `/users/{userId}/pictures/{pictureId}`) allows efficient and secure listing of user-specific pictures.\n\n**Invariants:** The structure supports data integrity by explicitly defining ownership (e.g., `userId` in `pictures`) and timestamps (`uploadDate` in `pictures`).\n\n**Explanation of Data Structure Choices:**\n\n*   **/founders/{founderId}**: Stores information about company founders. This data is public-facing and will be used on the 'About Us' page.\n*   **/users/{userId}**: Stores user profiles. The `userId` is used to scope user-specific data, such as pictures and payments. This enforces path-based ownership for private user data.\n*   **/users/{userId}/pictures/{pictureId}**: Stores pictures uploaded by the user. Each picture includes `userId` and `projectId` for authorization, ensuring only the owner of the project can access the picture. This denormalization avoids `get()` calls in security rules and supports atomic operations.\n*   **/projects/{projectId}**: Stores project metadata. The `projectId` is referenced in the `users` and `pictures` collections to link users and pictures to specific projects.\n*   **/payments/{paymentId}**: Stores payment transaction data. Includes `userId` to track which user made the payment.\n*   **/admin_dashboard/{dashboardId}**: Stores data for the admin dashboard. Access to this collection is restricted to admin roles, which would be checked via role existence in the `/roles_admin/{uid}` collection (not explicitly defined in the path structure but implied).\n*   **/contacts/{contactId}**: Stores contact form submissions. This is a write-only collection for any user, but read/list access should be restricted to admins.\n\nThis structure provides a clear and secure way to manage user data, projects, payments, and pictures, while also facilitating robust and easily debuggable security rules."
+  }
+}
