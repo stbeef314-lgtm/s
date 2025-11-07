@@ -1,13 +1,41 @@
+'use client';
 
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Bot, Cpu, Rocket } from 'lucide-react';
+import { Bot, Cpu, Rocket, Pencil } from 'lucide-react';
+import { useState, useRef } from 'react';
 
 const teamImage = PlaceHolderImages.find(p => p.id === 'feature-1');
-const reanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
-const meganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
 
 export default function AboutPage() {
+  const initialReanImage = PlaceHolderImages.find(p => p.id === 'founder-rean');
+  const initialMeganImage = PlaceHolderImages.find(p => p.id === 'founder-megan');
+
+  const [reanImage, setReanImage] = useState(initialReanImage);
+  const [meganImage, setMeganImage] = useState(initialMeganImage);
+
+  const reanFileRef = useRef<HTMLInputElement>(null);
+  const meganFileRef = useRef<HTMLInputElement>(null);
+
+  const handleImageChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    setImage: React.Dispatch<React.SetStateAction<typeof initialReanImage>>
+  ) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (loadEvent) => {
+        setImage(prevState => prevState ? { ...prevState, imageUrl: loadEvent.target?.result as string } : {
+            id: 'custom',
+            description: 'Custom image',
+            imageUrl: loadEvent.target?.result as string,
+            imageHint: 'custom portrait'
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   return (
     <div className="container mx-auto max-w-7xl py-12 px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
@@ -51,8 +79,8 @@ export default function AboutPage() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-24 max-w-4xl mx-auto">
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
-          {reanImage && (
-            <div className="flex-shrink-0">
+          <div className="flex-shrink-0 relative group">
+            {reanImage && (
               <Image
                 src={reanImage.imageUrl}
                 alt="Rean Van Aswegen, Co-Founder & CEO of SoraX"
@@ -61,8 +89,21 @@ export default function AboutPage() {
                 height={150}
                 className="rounded-full object-cover shadow-lg border-4 border-primary/50"
               />
-            </div>
-          )}
+            )}
+            <button
+                onClick={() => reanFileRef.current?.click()}
+                className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <Pencil className="w-8 h-8" />
+              </button>
+              <input
+                type="file"
+                ref={reanFileRef}
+                className="hidden"
+                accept="image/*"
+                onChange={(e) => handleImageChange(e, setReanImage)}
+              />
+          </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Rean Van Aswegen</h3>
             <p className="text-primary font-medium mb-2">Co-Founder & CEO</p>
@@ -72,8 +113,8 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="flex flex-col sm:flex-row items-center text-center sm:text-left gap-6">
-          {meganImage && (
-            <div className="flex-shrink-0">
+          <div className="flex-shrink-0 relative group">
+            {meganImage && (
               <Image
                 src={meganImage.imageUrl}
                 alt="Megan Smith, Co-Founder & CTO of SoraX"
@@ -82,8 +123,21 @@ export default function AboutPage() {
                 height={150}
                 className="rounded-full object-cover shadow-lg border-4 border-primary/50"
               />
-            </div>
-          )}
+            )}
+             <button
+                onClick={() => meganFileRef.current?.click()}
+                className="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity"
+              >
+                <Pencil className="w-8 h-8" />
+              </button>
+              <input
+                type="file"
+                ref={meganFileRef}
+                className="hidden"
+                accept="image/*"
+                onChange={(e) => handleImageChange(e, setMeganImage)}
+              />
+          </div>
           <div>
             <h3 className="text-2xl font-headline font-semibold">Megan Smith</h3>
             <p className="text-primary font-medium mb-2">Co-Founder & CTO</p>
