@@ -7,7 +7,7 @@ import { Label } from '@/components/ui/label';
 export default function SignupPage() {
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-8rem)] py-12">
-      <Card className="mx-auto max-w-sm w-full">
+      <Card className="mx-auto max-w-sm w-full bg-secondary border-border/50">
         <CardHeader>
           <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
           <CardDescription>
