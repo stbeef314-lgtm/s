@@ -13,7 +13,7 @@ export default function ContactPage() {
           Get in Touch
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          We'd love to hear from you. Please fill out the form below or reach out to us directly.
+          We are South Africa's first AI-powered creation company. We'd love to hear from you.
         </p>
       </div>
 

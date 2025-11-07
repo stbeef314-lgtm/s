@@ -52,7 +52,7 @@ export default function Home() {
             Build Your <DynamicText />
           </h1>
           <p className="text-lg md:text-xl text-foreground/80 mb-8 max-w-2xl mx-auto">
-            SoraX is the ultimate AI-native platform that turns your ideas into full-stack applications, fully automated and white-labeled.
+            SoraX is South Africa's first home-brewed, AI-powered platform that turns your ideas into full-stack applications.
           </p>
           <div className="flex gap-4 justify-center">
             <Button asChild size="lg" className="font-bold shadow-lg shadow-primary/20">

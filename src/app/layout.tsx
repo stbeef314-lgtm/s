@@ -6,8 +6,8 @@ import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'SoraX AI Builder',
-  description: 'Build and deploy applications with the power of AI.',
+  title: 'SoraX | SA\'s First AI-Powered App Builder',
+  description: 'SoraX is South Africa\'s first home-brewed, AI-powered platform that turns your ideas into full-stack applications.',
 };
 
 export default function RootLayout({
